@@ -1015,7 +1015,7 @@ class ApplicantController extends CoreController
                 return response()->json(['status' => 'error', 'message' => 'Data tidak ditemukan'], 500);
             }
 
-            $oldCareer = $data->career->career_name;
+            $oldCareer = $data->career?->career_name ?? $data->position ?? '-';
 
             $career = DB::table('careers')->where('id', $careerId)->first();
             if (! $career) {

@@ -9,7 +9,7 @@
                     <label class="col-md-4">Posisi Lama</label>
                     <div class="col-md-8 form-group">
                         <select name="old_position" class="form-control select2" readonly>
-                            <option value="{{ $data->career_id }}">{{ $data->career->career_name }}</option>
+                            <option value="{{ $data->career_id }}">{{ $data->career?->career_name ?? $data->position ?? '-' }}</option>
                         </select>
                     </div>
                 </div>
