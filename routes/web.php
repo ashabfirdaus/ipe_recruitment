@@ -246,8 +246,7 @@ Route::middleware(AdminAuth::class)->prefix('admin')->group(function () {
         Route::get('create-email/{id}', 'createEmail')->name('applicant-create-email');
         Route::get('email-test/{id}', 'kirimEmailOnlineTest')->name('applicant-email-test');
         Route::get('update-status/{id}/{typeStatus}', 'updateStatusKaryawan')->name('applicant-update-status');
-        Route::get('entry-result-test/{id}/{typeStatus}', 'interviewTestResultView')->name('applicant-entry-result');
-        Route::post('entry-result-test/{id}/{typeStatus}', 'interviewTestResultView')->name('applicant-entry-result');
+        Route::match(['get', 'post'], 'entry-result-test/{id}/{typeStatus}', 'interviewTestResultView')->name('applicant-entry-result');
         Route::post('cancel-recruitment', 'cancelRecruitment')->name('cancel-recruitment');
         Route::get('accept-applicant/{id}', 'acceptApplicant')->name('accept-applicant');
         Route::get('history/{id}', 'historyApplicant')->name('applicant-history');
